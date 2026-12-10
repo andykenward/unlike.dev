@@ -29,7 +29,7 @@
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
-    "excludedCommands": ["git push *", "git commit *"],
+    "excludedCommands": ["git push *", "git commit *", "git fetch *"],
     "filesystem": {
       "denyWrite": [
         "./prek.toml",
