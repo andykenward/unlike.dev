@@ -25,5 +25,12 @@
       }
     }
   },
-  "outputStyle": "Concise"
+  "outputStyle": "Concise",
+  "sandbox": {
+    "enabled": true,
+    "excludedCommands": ["git push *", "git commit *"],
+    "network": {
+      "allowedDomains": ["github.com", "api.github.com"]
+    }
+  }
 }
