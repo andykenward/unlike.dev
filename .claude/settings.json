@@ -38,6 +38,16 @@
         "./pnpm-lock.yaml",
         "./pnpm-workspace.yaml",
         "./.npmrc",
+        "./.pnpmfile.cjs",
+        "./mise.toml",
+        "./mise.lock",
+        "./.devcontainer",
+        "./eslint.config.js",
+        "./prettier.config.js",
+        "./commitlint.config.js",
+        "./www/astro.config.js",
+        "./www/svgo.config.cjs",
+        "./www/svgo-icons.config.cjs",
         "./.claude/scripts",
         "./.claude/marketplace"
       ]
