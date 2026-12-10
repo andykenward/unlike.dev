@@ -34,6 +34,8 @@
   "customizations": {
     "vscode": {
       "extensions": [
+        // "-" stops the image's metadata from installing it
+        "-hverlin.mise-vscode",
         "astro-build.astro-vscode",
         "bradlc.vscode-tailwindcss",
         "eamodio.gitlens",
