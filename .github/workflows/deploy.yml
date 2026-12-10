@@ -51,6 +51,7 @@ jobs:
       - run: pnpm exec prek run --all-files --show-diff-on-failure
         env:
           SKIP: no-commit-to-branch
+          PREK_DOWNLOAD_CHECKSUM_POLICY: required
       - run: pnpm run test && pnpm run build
         working-directory: ./www
       - name: "Deploy to Cloudflare Pages"

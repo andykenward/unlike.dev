@@ -28,7 +28,20 @@
   "outputStyle": "Concise",
   "sandbox": {
     "enabled": true,
+    "failIfUnavailable": true,
     "excludedCommands": ["git push *", "git commit *"],
+    "filesystem": {
+      "denyWrite": [
+        "./prek.toml",
+        "./package.json",
+        "./www/package.json",
+        "./pnpm-lock.yaml",
+        "./pnpm-workspace.yaml",
+        "./.npmrc",
+        "./.claude/scripts",
+        "./.claude/marketplace"
+      ]
+    },
     "network": {
       "allowedDomains": ["github.com", "api.github.com"]
     }

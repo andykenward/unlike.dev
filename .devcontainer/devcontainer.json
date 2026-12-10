@@ -24,7 +24,9 @@
   // (start from a copy: cp ~/.config/starship.toml .devcontainer/), the image's
   // default is used. New terminals pick up changes without a rebuild.
   "containerEnv": {
-    "DEVCONTAINER_STARSHIP_CONFIG": "${containerWorkspaceFolder}/.devcontainer/starship.toml"
+    "DEVCONTAINER_STARSHIP_CONFIG": "${containerWorkspaceFolder}/.devcontainer/starship.toml",
+    // prek refuses hook toolchain downloads (e.g. Go for actionlint) without a published checksum
+    "PREK_DOWNLOAD_CHECKSUM_POLICY": "required"
   },
   "features": {
     "ghcr.io/devcontainers-extra/features/mkcert:1": {}
