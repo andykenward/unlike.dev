@@ -141,3 +141,10 @@ test("does not cache the 404 page as immutable", async ({ request }) => {
       .not.toContain("immutable");
   }
 });
+
+test("lets other origins fetch llms.txt", async ({ request }) => {
+  const response = await request.get("/llms.txt");
+
+  await expect(response).toBeOK();
+  expect(response.headers()["access-control-allow-origin"]).toBe("*");
+});
