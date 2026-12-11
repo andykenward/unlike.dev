@@ -80,6 +80,25 @@ test("serves the social image and favicon", async ({ request }) => {
   await expect(await request.get("/hotlink-ok/favicon.ico")).toBeOK();
 });
 
+test("serves llms.txt built from the content collections", async ({
+  request,
+}) => {
+  const response = await request.get("/llms.txt");
+  await expect(response).toBeOK();
+  expect(response.headers()["content-type"]).toContain("text/plain");
+
+  const text = await response.text();
+  for (const link of [
+    "- [LinkedIn](https://www.linkedin.com/in/andykenward/)",
+    "- [GitHub](https://github.com/andykenward)",
+    "- [GitHub Action Cloudflare Pages](https://github.com/andykenward/github-actions-cloudflare-pages)",
+  ]) {
+    expect.soft(text).toContain(link);
+  }
+  // Cloudflare's email obfuscation only covers HTML, so plain text would expose it.
+  expect(text).not.toContain("hi@unlike.dev");
+});
+
 test("links to the contact email in the header and footer", async ({
   page,
 }) => {
