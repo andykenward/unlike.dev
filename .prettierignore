@@ -3,3 +3,4 @@ pnpm-lock.yaml
 .dist
 .cache
 pnpm-workspace.yaml
+www/public/_headers

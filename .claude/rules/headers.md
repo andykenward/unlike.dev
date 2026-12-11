@@ -18,3 +18,5 @@ paths:
 - Rules from every matching block are combined, so a header set in two of them is sent twice: on `*.pages.dev`, `/_astro/*` responses carry `X-Robots-Tag: none, none`. The emulator only matches the path rule, so this shows up on CI but not locally.
 - `*.pages.dev` previews serve the file's `X-Frame-Options` and `Referrer-Policy` unmodified (confirmed by CI on PR #360); only the `unlike.dev` zone overrides them.
 - A `! Header` line detaches a header inherited from `/*`; a header with the same name can be set again in the same block (as `/_astro/*` does with `Cache-Control`).
+- Headers that a static endpoint such as `www/src/pages/llms.txt.ts` sets on its `Response` only apply on the dev server: the build writes a plain file, and Pages picks `Content-Type` from the extension. Set any other response header here (as `/llms.txt` does for `Access-Control-Allow-Origin`).
+- Prettier has no parser for `_headers`, so it is in `.prettierignore`; without that, naming it explicitly in `prettier --check` errors.
