@@ -25,5 +25,35 @@
       }
     }
   },
-  "outputStyle": "Concise"
+  "outputStyle": "Concise",
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "excludedCommands": ["git push *", "git commit *", "git fetch *"],
+    "filesystem": {
+      "denyWrite": [
+        "./prek.toml",
+        "./package.json",
+        "./www/package.json",
+        "./pnpm-lock.yaml",
+        "./pnpm-workspace.yaml",
+        "./.npmrc",
+        "./.pnpmfile.cjs",
+        "./mise.toml",
+        "./mise.lock",
+        "./.devcontainer",
+        "./eslint.config.js",
+        "./prettier.config.js",
+        "./commitlint.config.js",
+        "./www/astro.config.js",
+        "./www/svgo.config.cjs",
+        "./www/svgo-icons.config.cjs",
+        "./.claude/scripts",
+        "./.claude/marketplace"
+      ]
+    },
+    "network": {
+      "allowedDomains": ["github.com", "api.github.com"]
+    }
+  }
 }

@@ -1,3 +1,3 @@
 # The image lives here, not in devcontainer.json, so Dependabot's docker
 # ecosystem bumps its tag and digest (the devcontainers ecosystem only updates features).
-FROM ghcr.io/andykenward/devcontainer-dev:1.3.0@sha256:f0a136c1bac29775c2c39f5e0f5a093c137e57ed9e68782d269cbc3ad8557a74
+FROM ghcr.io/andykenward/devcontainer-dev:1.3.3@sha256:f5bf2fc8cb9080c90cb2ebc08f260e3a52f6335c9616a15aa275e3da58ac14b9

@@ -1,5 +1,11 @@
 default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
 default_stages = ["pre-commit"]
+minimum_prek_version = "0.5.10"
+
+# `prek update` pins remote hooks to commit SHAs and skips tags younger than a week
+[update]
+freeze = true
+cooldown_days = 7
 
 [[repos]]
 repo = "builtin"

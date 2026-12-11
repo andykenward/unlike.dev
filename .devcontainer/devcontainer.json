@@ -24,7 +24,9 @@
   // (start from a copy: cp ~/.config/starship.toml .devcontainer/), the image's
   // default is used. New terminals pick up changes without a rebuild.
   "containerEnv": {
-    "DEVCONTAINER_STARSHIP_CONFIG": "${containerWorkspaceFolder}/.devcontainer/starship.toml"
+    "DEVCONTAINER_STARSHIP_CONFIG": "${containerWorkspaceFolder}/.devcontainer/starship.toml",
+    // prek refuses hook toolchain downloads (e.g. Go for actionlint) without a published checksum
+    "PREK_DOWNLOAD_CHECKSUM_POLICY": "required"
   },
   // 4321: Astro dev server (HTTPS) and the Pages emulator (`serve:pages`, HTTP).
   // 8080: Lighthouse reports (`lighthouse:serve`).
@@ -39,6 +41,8 @@
   "customizations": {
     "vscode": {
       "extensions": [
+        // "-" stops the image's metadata from installing it
+        "-hverlin.mise-vscode",
         "astro-build.astro-vscode",
         "bradlc.vscode-tailwindcss",
         "eamodio.gitlens",
@@ -60,5 +64,12 @@
     // devcontainer-post-create installs from mise.toml, so it runs after.
     "post-create": "devcontainer-post-create && mise exec -- pnpm i && mise exec -- pnpm exec playwright install --with-deps",
     "mkcert": "mkcert -install && mkcert -cert-file localhost+6.pem -key-file localhost+6-key.pem localhost 127.0.0.1 ::1"
-  }
+  },
+
+  "runArgs": ["--device=/dev/net/tun"],
+  "securityOpt": [
+    "seccomp=unconfined",
+    "apparmor=unconfined",
+    "systempaths=unconfined"
+  ]
 }
