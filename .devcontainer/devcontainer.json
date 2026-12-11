@@ -26,6 +26,13 @@
   "containerEnv": {
     "DEVCONTAINER_STARSHIP_CONFIG": "${containerWorkspaceFolder}/.devcontainer/starship.toml"
   },
+  // 4321: Astro dev server (HTTPS) and the Pages emulator (`serve:pages`, HTTP).
+  // 8080: Lighthouse reports (`lighthouse:serve`).
+  "forwardPorts": [4321, 8080],
+  "portsAttributes": {
+    "4321": { "label": "Astro / Pages", "onAutoForward": "notify" },
+    "8080": { "label": "Lighthouse reports", "onAutoForward": "silent" }
+  },
   "features": {
     "ghcr.io/devcontainers-extra/features/mkcert:1": {}
   },

@@ -10,7 +10,7 @@ Run from the repo root unless noted.
 
 ```bash
 pnpm --filter www build   # astro check + astro build → www/dist
-cd www && pnpm run dev    # HTTPS dev server on https://localhost:4321
+cd www && pnpm run dev    # HTTPS dev server on https://localhost:4321; detaches and exits 0, stop with `pnpm exec astro dev stop`
 pnpm run serve:pages      # Cloudflare Pages emulator for www/dist on :4321 (applies _headers); used by Playwright and Lighthouse
 pnpm run lint             # ESLint (whole repo, cached)
 pnpm run prettier         # format everything
@@ -35,10 +35,11 @@ Local HTTPS needs mkcert certs `localhost+6.pem` / `localhost+6-key.pem` in the 
 ## Architecture
 
 - **Content** lives in Astro content collections (`www/src/content.config.ts`): `clients`, `social`, `tags` (grouped into category folders), `open-source`. Each is a folder of frontmatter-only `.md` files; the schema is the source of truth for required fields (e.g. `tags` needs `sortOrder`, `title`, `href`). `asset` fields are paths into `www/src/assets/` validated with Astro's `image()`. Keep `sortOrder` unique within a collection: the glob loader reads files concurrently and `getCollection()` returns insertion order, so tied values render in an undefined order (fixed in Oct 2026 after an audit found two ties in `clients`).
-- **Components** in `www/src/components/` each render one collection via `getCollection()`. Sorting isn't uniform: `Clients` sorts by `sortOrder` descending, `Header` (social) and `Technology` (tags) ascending, `OpenSource` not at all. `Technology` hides everything under `tags/legacy/` and fails the build for a tag folder missing from `GROUPS` in `www/src/tags.ts` (unit-tested in `tags.test.ts`). `www/src/pages/index.astro` composes them; site constants are in `www/src/config.ts`.
-- **SVGs** go in `www/src/assets/icons/` or `www/src/assets/svgs/`; optimise with `pnpm --filter www run svgo:icons` / `svgo:svgs`.
+- **Components** in `www/src/components/` each render one collection via `getCollection()`. Sorting isn't uniform: `Clients` sorts by `sortOrder` descending, `Header` (social) and `Technology` (tags) ascending, `OpenSource` not at all. `Technology` hides everything under `tags/legacy/` and fails the build for a tag folder missing from `GROUPS` in `www/src/tags.ts` (unit-tested in `tags.test.ts`). `www/src/pages/index.astro` composes them, and `www/src/pages/llms.txt.ts` lists `social` and `open-source` in the same order (change the sort in both); site constants are in `www/src/config.ts`.
+- **SVGs** go in `www/src/assets/icons/` or `www/src/assets/svgs/`; optimise with `pnpm --filter www run svgo:icons` / `svgo:svgs`. Logo tiles (`Clients`, `OpenSource`) share one style that CSS-inverts the image in dark mode and on hover, so logo SVGs must be black-only (no brand colours, which invert to the wrong hue), 200×200 `viewBox`, with `role="img"` and a `<title>`.
 - **Styling** is Tailwind CSS 4 via `@tailwindcss/vite`, with no `tailwind.config`: theme tokens are `@theme` in `www/src/styles/global.css`.
 - **Security headers** (CSP etc.) are in `www/public/_headers` (Cloudflare Pages format). Adding external resources means updating the CSP there.
+- **Email address**: Cloudflare's email obfuscation hides `EMAIL` only in HTML, so keep it out of plain-text files such as `llms.txt` (`www/src/pages/llms.txt.ts`), where scrapers read it as-is.
 
 ## CI and screenshot baselines
 
