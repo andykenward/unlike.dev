@@ -19,7 +19,7 @@ const DATA = await getCollection("open-source");
           aria-label={title}
           title={title}
           rel="noreferrer nofollow"
-          class="group size-full decoration-transparent outline-offset-2 transition-[outline] duration-150 ease-linear select-none hover:outline hover:outline-black focus-visible:outline-black dark:hover:outline-white dark:focus-visible:outline-white"
+          class="group size-full bg-transparent transition-[background,filter] duration-300 ease-linear select-none hover:bg-black focus-visible:bg-black dark:bg-transparent dark:hover:bg-white dark:focus-visible:bg-white"
         >
           <img
             loading="lazy"
@@ -27,7 +27,7 @@ const DATA = await getCollection("open-source");
             width={asset.width}
             height={asset.height}
             src={asset.src}
-            class="size-full bg-white"
+            class="size-full group-hover:invert group-focus-visible:invert dark:invert dark:group-hover:invert-0 dark:group-focus-visible:invert-0"
           />
         </a>
       </li>
