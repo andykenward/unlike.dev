@@ -17,7 +17,11 @@ const clients = defineCollection({
 
 const social = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/social" }),
-  schema: linkWithLogo,
+  schema: (context: SchemaContext) =>
+    linkWithLogo(context).extend({
+      // Notes after the link in llms.txt.
+      description: z.string().optional(),
+    }),
 });
 
 const tags = defineCollection({
@@ -36,6 +40,8 @@ const openSource = defineCollection({
       title: z.string(),
       asset: image(),
       href: z.url(),
+      // Notes after the link in llms.txt.
+      description: z.string().optional(),
     }),
 });
 
