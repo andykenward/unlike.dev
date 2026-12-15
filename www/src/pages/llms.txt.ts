@@ -23,8 +23,21 @@ export const GET: APIRoute = async () => {
 
   const llmsTxt = `# unlike.dev
 
-> Andy Kenward: web practice lead and full stack application engineer
-> (TypeScript, React, Node.js, Astro, Cloudflare), based in London, England.
+> Unlike Ltd is the consultancy of Andy Kenward, a senior software
+> engineer and web practice lead in London, England, who has built for
+> the web for over a decade (TypeScript, React, Node.js, Cloudflare).
+
+### Focus
+
+- TypeScript at scale: drove Starling Bank's web app migration from
+  JavaScript to TypeScript
+- Testing that catches real regressions: Vitest Browser Mode, MSW,
+  visual regression
+- Code review standards and mentoring
+- AI-assisted engineering: Claude Code and GitHub Copilot, with agent
+  skills, rules and CI integration that encode team standards
+- Reproducible developer environments: Dev Container Templates and a
+  GitHub Action for Cloudflare
 
 ### Roles
 
