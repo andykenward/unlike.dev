@@ -6,7 +6,7 @@ The Astro site for [unlike.dev](https://unlike.dev). Setup, testing and deployme
 
 ```
 www/
-├── public/            # Static files; _headers sets security headers (CSP) on Cloudflare Pages
+├── public/            # Static files; _headers sets security headers (CSP) on Cloudflare Workers
 └── src/
     ├── assets/        # Icons and logo SVGs, referenced from content frontmatter
     ├── components/    # One component per content collection

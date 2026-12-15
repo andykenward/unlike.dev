@@ -9,6 +9,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      cloudflare-product:
+        description: "Cloudflare product whose deployments to delete. Run with pages from main to clear the old Pages deployments."
+        type: choice
+        options:
+          - both
+          - pages
+          - workers
+        default: both
 jobs:
   delete:
     permissions:
@@ -19,8 +28,9 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
-      - name: "Deploy deletion from Cloudflare Pages"
-        uses: andykenward/github-actions-cloudflare-pages/delete@f3b833c8f206f03c6ce74daea7a6fa8ae5c279ff #v3.6.1
+      - name: "Delete Cloudflare deployments"
+        uses: andykenward/github-actions-cloudflare-pages/delete@4bc61ffbbbea435f8334f53d86e3f28a9103e934 #v3.7.0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          cloudflare-product: ${{ inputs.cloudflare-product != 'both' && inputs.cloudflare-product || '' }}
