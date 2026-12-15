@@ -22,8 +22,5 @@
 /*.svg
     ! Content-Security-Policy
 
-https://:project.pages.dev/*
-    X-Robots-Tag: none
-
-https://:branch.:project.pages.dev/*
+https://:name.:subdomain.workers.dev/*
     X-Robots-Tag: none

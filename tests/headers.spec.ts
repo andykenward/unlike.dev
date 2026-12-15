@@ -7,7 +7,7 @@ declare global {
 }
 
 /* The unlike.dev zone replaces some headers with its own values, so the ones
- * below can only be asserted on *.pages.dev deployments. */
+ * below can only be asserted on *.workers.dev deployments. */
 const isProduction =
   new URL(process.env.PLAYWRIGHT_TEST_BASE_URL || "https://localhost")
     .hostname === "unlike.dev";
@@ -126,8 +126,11 @@ test("caches hashed assets without the document headers", async ({
   expect
     .soft(headers["cache-control"])
     .toBe("public, max-age=31536000, immutable");
-  // *.pages.dev deployments match a second rule, which repeats the value.
-  expect.soft(headers["x-robots-tag"]).toMatch(/^none(, none)*$/);
+  // *.workers.dev deployments match a second rule, which repeats the value,
+  // and Workers Previews add their own noindex.
+  expect
+    .soft(headers["x-robots-tag"])
+    .toMatch(/^(none|noindex)(, (none|noindex))*$/);
   expect.soft(headers["content-security-policy"]).toBeUndefined();
   expect.soft(headers["permissions-policy"]).toBeUndefined();
 });

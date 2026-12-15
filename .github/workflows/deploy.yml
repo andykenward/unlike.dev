@@ -24,6 +24,9 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      # Cloudflare (wrangler deploy vs wrangler preview) and GitHub environments.
+      ENVIRONMENT: ${{ (github.ref == 'refs/heads/main' && 'production') || 'preview' }}
     outputs:
       url: ${{ steps.deploy_cloudflare.outputs.url}}
       playwright-version: ${{ steps.playwright.outputs.version }}
@@ -53,19 +56,24 @@ jobs:
           SKIP: no-commit-to-branch
       - run: pnpm run test && pnpm run build
         working-directory: ./www
-      - name: "Deploy to Cloudflare Pages"
+      # Preview names allow only letters, digits and - _ / . + =, which some
+      # Dependabot branches (e.g. .../@types/node-...) don't fit.
+      - name: Preview name
+        id: preview
+        run: echo "name=$(printf %s "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9_/.+=-' '-')" >> "$GITHUB_OUTPUT"
+      - name: "Deploy to Cloudflare Workers"
         id: deploy_cloudflare
-        uses: andykenward/github-actions-cloudflare-pages@f3b833c8f206f03c6ce74daea7a6fa8ae5c279ff #v3.6.1
+        uses: andykenward/github-actions-cloudflare-pages/workers@4bc61ffbbbea435f8334f53d86e3f28a9103e934 #v3.7.0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          cloudflare-project-name: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
-          directory: dist
+          cloudflare-environment: ${{ env.ENVIRONMENT }}
           working-directory: www
+          branch: ${{ steps.preview.outputs.name }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          github-environment: ${{ (github.ref == 'refs/heads/main' && 'production') || 'preview' }}
-      - name: "Deploy deletion from Cloudflare Pages"
-        uses: andykenward/github-actions-cloudflare-pages/delete@f3b833c8f206f03c6ce74daea7a6fa8ae5c279ff #v3.6.1
+          github-environment: ${{ env.ENVIRONMENT }}
+      - name: "Delete old deployments"
+        uses: andykenward/github-actions-cloudflare-pages/delete@4bc61ffbbbea435f8334f53d86e3f28a9103e934 #v3.7.0
         if: github.ref == 'refs/heads/main'
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}

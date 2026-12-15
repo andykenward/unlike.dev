@@ -74,12 +74,12 @@ export default defineConfig({
     },
   ],
 
-  /* Serve www/dist with the Cloudflare Pages emulator, which applies
+  /* Serve www/dist with the Cloudflare Workers emulator, which applies
    * www/public/_headers like a deployment does. */
   webServer: process.env.PLAYWRIGHT_TEST_BASE_URL
     ? undefined
     : {
-        command: "pnpm run serve:pages",
+        command: "pnpm run serve:worker",
         env: { WRANGLER_SEND_METRICS: "false" },
         ignoreHTTPSErrors: true,
         url: "https://localhost:4321/",

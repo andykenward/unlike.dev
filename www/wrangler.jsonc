@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "unlike-dev",
+  "compatibility_date": "2026-12-15",
+  // Assets-only Worker: no script, Cloudflare serves www/dist directly.
+  "assets": {
+    "directory": "./dist/",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": true,
+  // Each Preview (one per branch, from the Deploy workflow) gets a workers.dev URL.
+  "preview_urls": true,
+  "previews": {},
+  "routes": [{ "pattern": "unlike.dev", "custom_domain": true }],
+}

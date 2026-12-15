@@ -1,6 +1,6 @@
 # Unlike
 
-Source for [unlike.dev](https://unlike.dev), the website of Unlike Ltd. Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), hosted on [Cloudflare Pages](https://pages.cloudflare.com).
+Source for [unlike.dev](https://unlike.dev), the website of Unlike Ltd. Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), hosted on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
 
 ## Requirements
 
@@ -29,7 +29,7 @@ Run from the repo root.
 | Command                   | Action                                              |
 | :------------------------ | :-------------------------------------------------- |
 | `pnpm --filter www build` | Type-check and build the site to `www/dist`         |
-| `pnpm run serve:pages`    | Serve the built site like Cloudflare Pages does     |
+| `pnpm run serve:worker`   | Serve the built site like Cloudflare Workers does   |
 | `pnpm run lint`           | Lint with ESLint                                    |
 | `pnpm run prettier`       | Format with Prettier                                |
 | `pnpm test`               | Build, serve and run the Playwright tests           |
@@ -42,7 +42,7 @@ Site content lives in [Astro content collections](www/src/content.config.ts) und
 
 ## Deployment
 
-The [Deploy workflow](.github/workflows/deploy.yml) builds every pull request to a Cloudflare Pages preview and every push to `main` to production, then runs the Playwright tests against the deployed URL. Previews are removed when the pull request closes.
+The [Deploy workflow](.github/workflows/deploy.yml) builds every pull request to a Cloudflare Workers Preview and every push to `main` to production, then runs the Playwright tests against the deployed URL. Previews are removed when the pull request closes.
 
 ### Screenshot baselines
 
