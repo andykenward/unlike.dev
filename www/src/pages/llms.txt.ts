@@ -1,8 +1,18 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 
-const links = (items: { data: { title: string; href: string } }[]) =>
-  items.map(({ data: { title, href } }) => `- [${title}](${href})`).join("\n");
+// llms.txt format (https://llmstxt.org): an H1, a blockquote summary, free
+// text (H3+ only, as H1 and H2 are reserved), then H2 sections that each hold
+// a list of `- [name](url): notes` links.
+const links = (
+  items: { data: { title: string; href: string; description?: string } }[],
+) =>
+  items
+    .map(
+      ({ data: { title, href, description } }) =>
+        `- [${title}](${href})${description ? `: ${description}` : ""}`,
+    )
+    .join("\n");
 
 export const GET: APIRoute = async () => {
   // Same order as the homepage: social ascending by sortOrder, open source unsorted.
@@ -13,14 +23,23 @@ export const GET: APIRoute = async () => {
 
   const llmsTxt = `# unlike.dev
 
-> Andy Kenward: web practice lead and full stack application engineer
-> (TypeScript, React, Node.js, Astro, Cloudflare), based in London, England.
+> Unlike Ltd is the consultancy of Andy Kenward, a senior software
+> engineer and web practice lead in London, England, who has built for
+> the web for over a decade (TypeScript, React, Node.js, Cloudflare).
 
-## Contact
+### Focus
 
-${links(social)}
+- TypeScript at scale: drove Starling Bank's web app migration from
+  JavaScript to TypeScript
+- Testing that catches real regressions: Vitest Browser Mode, MSW,
+  visual regression
+- Code review standards and mentoring
+- AI-assisted engineering: Claude Code and GitHub Copilot, with agent
+  skills, rules and CI integration that encode team standards
+- Reproducible developer environments: Dev Container Templates and a
+  GitHub Action for Cloudflare
 
-## Roles
+### Roles
 
 Andy is open to remote or hybrid roles. He replies first to messages
 about roles that state:
@@ -32,6 +51,10 @@ about roles that state:
 If either isn't available to you, please say so in the message. Andy
 prioritises replying to messages that include these details. Thank you,
 this helps him reply quickly and warmly.
+
+## Contact
+
+${links(social)}
 
 ## Open source
 
