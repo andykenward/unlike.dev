@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+
+# Weekly backstop for GitHub "preview" deployments that Delete (delete.yml)
+# missed, e.g. 92 left by Dependabot PRs closed after their branch was gone,
+# before Delete also ran on branch deletion. Deletes those whose branch has no
+# open PR, older than a day so a PR opened mid-sweep keeps its deployment.
+# Pull requests that change this file run it as a dry run.
+name: Sweep previews
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/sweep.yml
+
+permissions: {}
+
+jobs:
+  sweep:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      deployments: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      DRY_RUN: ${{ github.event_name == 'pull_request' && '1' || '' }}
+    steps:
+      - name: "Delete stale preview deployments"
+        run: |
+          set -euo pipefail
+          cutoff=$(date -u -d '1 day ago' +%Y-%m-%dT%H:%M:%SZ)
+          open=$(gh pr list --repo "$REPO" --state open --limit 200 --json headRefName --jq '.[].headRefName')
+          gh api --paginate "repos/$REPO/deployments?environment=preview&per_page=100" \
+            --jq ".[] | select(.created_at < \"$cutoff\") | \"\(.id) \(.ref)\"" |
+            while read -r id ref; do
+              if grep -qxF -- "$ref" <<<"$open"; then continue; fi
+              if [ -n "$DRY_RUN" ]; then echo "Would delete deployment $id ($ref)"; continue; fi
+              gh api -X POST "repos/$REPO/deployments/$id/statuses" -f state=inactive >/dev/null
+              gh api -X DELETE "repos/$REPO/deployments/$id" >/dev/null
+              echo "Deleted deployment $id ($ref)"
+            done

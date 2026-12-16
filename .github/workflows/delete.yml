@@ -8,6 +8,10 @@ on:
       - closed
     branches:
       - main
+  # A PR closed after its branch is gone (Dependabot deletes superseded
+  # branches) starts no pull_request run, so also clean up when a branch is
+  # deleted. The action reads that branch from the event payload.
+  delete:
   workflow_dispatch:
     inputs:
       cloudflare-product:
@@ -18,8 +22,15 @@ on:
           - pages
           - workers
         default: both
+# A merged PR's branch fires both pull_request and delete: run them one after
+# the other, so the second finds nothing left rather than racing the first.
+concurrency:
+  group: delete-${{ github.event.pull_request.head.ref || github.event.ref || github.ref_name }}
+
 jobs:
   delete:
+    # Tags get no deployments.
+    if: github.event_name != 'delete' || github.event.ref_type == 'branch'
     permissions:
       actions: read
       contents: read
