@@ -72,13 +72,6 @@ jobs:
           branch: ${{ steps.preview.outputs.name }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-environment: ${{ env.ENVIRONMENT }}
-      - name: "Delete old deployments"
-        uses: andykenward/github-actions-cloudflare-pages/delete@4bc61ffbbbea435f8334f53d86e3f28a9103e934 #v3.7.0
-        if: github.ref == 'refs/heads/main'
-        with:
-          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          keep-latest: 2
   playwright:
     permissions:
       actions: read

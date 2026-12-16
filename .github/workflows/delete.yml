@@ -12,16 +12,10 @@ on:
   # branches) starts no pull_request run, so also clean up when a branch is
   # deleted. The action reads that branch from the event payload.
   delete:
+  # Manual cleanup of a branch that still exists. Never from main (see the
+  # job's `if`). For a deleted branch, re-run its failed Delete run instead:
+  # a re-run replays the same delete event.
   workflow_dispatch:
-    inputs:
-      cloudflare-product:
-        description: "Cloudflare product whose deployments to delete. Run with pages from main to clear the old Pages deployments."
-        type: choice
-        options:
-          - both
-          - pages
-          - workers
-        default: both
 # A merged PR's branch fires both pull_request and delete: run them one after
 # the other, so the second finds nothing left rather than racing the first.
 concurrency:
@@ -29,8 +23,11 @@ concurrency:
 
 jobs:
   delete:
-    # Tags get no deployments.
-    if: github.event_name != 'delete' || github.event.ref_type == 'branch'
+    # Tags get no deployments. A manual run from main would delete every GitHub
+    # deployment on main, production included.
+    if: >-
+      (github.event_name != 'delete' || github.event.ref_type == 'branch') &&
+      (github.event_name != 'workflow_dispatch' || github.ref != 'refs/heads/main')
     permissions:
       actions: read
       contents: read
@@ -44,4 +41,3 @@ jobs:
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          cloudflare-product: ${{ inputs.cloudflare-product != 'both' && inputs.cloudflare-product || '' }}
