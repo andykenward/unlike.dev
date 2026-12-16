@@ -6,12 +6,6 @@ declare global {
   }
 }
 
-/* The unlike.dev zone replaces some headers with its own values, so the ones
- * below can only be asserted on *.workers.dev deployments. */
-const isProduction =
-  new URL(process.env.PLAYWRIGHT_TEST_BASE_URL || "https://localhost")
-    .hostname === "unlike.dev";
-
 const parseCsp = (csp: string) =>
   new Map(
     csp.split(";").map((directive): [string, string[]] => {
@@ -77,6 +71,13 @@ test("sends the security headers", async ({ request }) => {
   const headers = (await request.get("/")).headers();
 
   expect.soft(headers["x-content-type-options"]).toBe("nosniff");
+  expect.soft(headers["x-frame-options"]).toBe("DENY");
+  expect
+    .soft(headers["referrer-policy"])
+    .toBe("strict-origin-when-cross-origin");
+  // Sent by the zone's "Add security headers" managed transform, which must
+  // stay off: it also replaced the two headers above with weaker values.
+  expect.soft(headers["x-xss-protection"]).toBeUndefined();
   expect.soft(headers["cross-origin-opener-policy"]).toBe("same-origin");
 
   const permissionsPolicy = headers["permissions-policy"] ?? "";
@@ -95,18 +96,6 @@ test("sends the security headers", async ({ request }) => {
   ]) {
     expect.soft(permissionsPolicy).toContain(`${feature}=()`);
   }
-});
-
-test("sends the headers the production zone overrides", async ({ request }) => {
-  test.skip(isProduction, "the unlike.dev zone sets its own values");
-
-  const headers = (await request.get("/")).headers();
-
-  expect.soft(headers["x-frame-options"]).toBe("DENY");
-  expect
-    .soft(headers["referrer-policy"])
-    .toBe("strict-origin-when-cross-origin");
-  expect.soft(headers["x-xss-protection"]).toBeUndefined();
 });
 
 test("caches hashed assets without the document headers", async ({
