@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 
-# Weekly sweep of GitHub "preview" deployments left behind when Delete never
-# ran: a PR closed with its branch already gone (Dependabot deletes superseded
-# branches) starts no pull_request workflow. Deletes those whose branch has no
+# Weekly backstop for GitHub "preview" deployments that Delete (delete.yml)
+# missed, e.g. 92 left by Dependabot PRs closed after their branch was gone,
+# before Delete also ran on branch deletion. Deletes those whose branch has no
 # open PR, older than a day so a PR opened mid-sweep keeps its deployment.
 # Pull requests that change this file run it as a dry run.
 name: Sweep previews
