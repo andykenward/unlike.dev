@@ -2,7 +2,7 @@
 
 This file provides guidance to coding agents (Claude Code, Copilot, etc.) when working with code in this repository.
 
-Unlike Ltd's single-page portfolio site ([unlike.dev](https://unlike.dev)): Astro 7 + Tailwind CSS 4, deployed to Cloudflare Workers (static assets, no Worker script; config in `www/wrangler.jsonc`). A pnpm workspace with the site in `www/`; the root holds tooling (ESLint, Prettier, Playwright, local HTTPS server).
+Unlike Ltd's single-page portfolio site ([unlike.dev](https://unlike.dev)): Astro 7 + Tailwind CSS 4, deployed to Cloudflare Workers (static assets plus a small Worker that runs only for `/`; config in `www/wrangler.jsonc`). A pnpm workspace with the site in `www/`; the root holds tooling (ESLint, Prettier, Playwright, local HTTPS server).
 
 ## Commands
 
@@ -40,6 +40,7 @@ Local HTTPS needs mkcert certs `localhost+6.pem` / `localhost+6-key.pem` in the 
 - **SVGs** go in `www/src/assets/icons/` or `www/src/assets/svgs/`; optimise with `pnpm --filter www run svgo:icons` / `svgo:svgs`. Logo tiles (`Clients`, `OpenSource`) share one style that CSS-inverts the image in dark mode and on hover, so logo SVGs must be black-only (no brand colours, which invert to the wrong hue), 200×200 `viewBox`, with `role="img"` and a `<title>`.
 - **Styling** is Tailwind CSS 4 via `@tailwindcss/vite`, with no `tailwind.config`: theme tokens are `@theme` in `www/src/styles/global.css`.
 - **Security headers** (CSP etc.) are in `www/public/_headers` (Workers static assets format, same syntax as Pages). Adding external resources means updating the CSP there.
+- **Markdown for agents**: requests to `/` with `Accept: text/markdown` get `www/dist/index.md` (built by `www/src/pages/index.md.ts` from the same collections as `index.astro`; keep the two in step) instead of the HTML, via `www/worker/index.ts` (`run_worker_first: ["/"]`, so every other path is served without running it). The choice is `prefersMarkdown` in `www/src/negotiate.ts` (unit-tested); only an explicit `text/markdown` counts, so browsers' `*/*` keeps getting HTML. Both variants send `Vary: Accept`. Cloudflare's own "Markdown for Agents" zone setting needs Pro or above (the zone is Free).
 - **Zone WAF rule** "Block scanner probes" (custom rule on the `unlike.dev` zone, added Dec 2026, managed in the dashboard) returns 403 for any `POST`/`PUT`/`PATCH`/`DELETE`, and for paths containing `.php`, `/wp-` or `/.` (except `/.well-known/`) or ending in `.yml`, `.yaml`, `.sql`, `.gz`, `.zip`, `.bak`, `.log`, `.json` or `.config`; `/cdn-cgi/` is exempt. Before shipping a file or endpoint that matches (e.g. `manifest.json`, a form), edit the rule. CI won't catch it: `*.workers.dev` is outside the zone, so only `unlike.dev` blocks.
 - **Email address**: Cloudflare's email obfuscation hides `EMAIL` only in HTML, so keep it out of plain-text files such as `llms.txt` (`www/src/pages/llms.txt.ts`), where scrapers read it as-is.
 
