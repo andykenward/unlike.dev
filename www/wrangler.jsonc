@@ -2,11 +2,16 @@
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "unlike-dev",
   "compatibility_date": "2026-12-15",
-  // Assets-only Worker: no script, Cloudflare serves www/dist directly.
+  // Serves Markdown at `/` to agents that ask for it (Accept: text/markdown).
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist/",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
+    // The Worker runs only for `/`; Cloudflare serves every other path from
+    // www/dist directly.
+    "run_worker_first": ["/"],
   },
   "workers_dev": true,
   // Each Preview (one per branch, from the Deploy workflow) gets a workers.dev URL.
