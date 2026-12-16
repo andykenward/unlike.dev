@@ -40,6 +40,7 @@ Local HTTPS needs mkcert certs `localhost+6.pem` / `localhost+6-key.pem` in the 
 - **SVGs** go in `www/src/assets/icons/` or `www/src/assets/svgs/`; optimise with `pnpm --filter www run svgo:icons` / `svgo:svgs`. Logo tiles (`Clients`, `OpenSource`) share one style that CSS-inverts the image in dark mode and on hover, so logo SVGs must be black-only (no brand colours, which invert to the wrong hue), 200×200 `viewBox`, with `role="img"` and a `<title>`.
 - **Styling** is Tailwind CSS 4 via `@tailwindcss/vite`, with no `tailwind.config`: theme tokens are `@theme` in `www/src/styles/global.css`.
 - **Security headers** (CSP etc.) are in `www/public/_headers` (Workers static assets format, same syntax as Pages). Adding external resources means updating the CSP there.
+- **Zone WAF rule** "Block scanner probes" (custom rule on the `unlike.dev` zone, added Dec 2026, managed in the dashboard) returns 403 for any `POST`/`PUT`/`PATCH`/`DELETE`, and for paths containing `.php`, `/wp-` or `/.` (except `/.well-known/`) or ending in `.yml`, `.yaml`, `.sql`, `.gz`, `.zip`, `.bak`, `.log`, `.json` or `.config`; `/cdn-cgi/` is exempt. Before shipping a file or endpoint that matches (e.g. `manifest.json`, a form), edit the rule. CI won't catch it: `*.workers.dev` is outside the zone, so only `unlike.dev` blocks.
 - **Email address**: Cloudflare's email obfuscation hides `EMAIL` only in HTML, so keep it out of plain-text files such as `llms.txt` (`www/src/pages/llms.txt.ts`), where scrapers read it as-is.
 
 ## CI and screenshot baselines
@@ -79,7 +80,7 @@ The `commit-snapshots` job commits the new `tests/screenshots/*.png` to the bran
 
 Path-scoped conventions live in `.claude/rules/*.md`.
 
-| Rule                                      | Paths                                          | Covers                                                                                                          |
-| ----------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [headers](.claude/rules/headers.md)       | `www/public/_headers`, `tests/headers.spec.ts` | CSP nonce and Cloudflare-injected scripts, zone-level header overrides, testing with the local Workers emulator |
-| [playwright](.claude/rules/playwright.md) | `tests/**/*.spec.ts`, `playwright.config.ts`   | Screenshot baselines and names, lazy images, dark mode, locator and listener gotchas                            |
+| Rule                                      | Paths                                          | Covers                                                                                                         |
+| ----------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [headers](.claude/rules/headers.md)       | `www/public/_headers`, `tests/headers.spec.ts` | CSP nonce and Cloudflare-injected scripts, zone-level header settings, testing with the local Workers emulator |
+| [playwright](.claude/rules/playwright.md) | `tests/**/*.spec.ts`, `playwright.config.ts`   | Screenshot baselines and names, lazy images, dark mode, locator and listener gotchas                           |
