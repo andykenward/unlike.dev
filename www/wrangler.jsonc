@@ -13,6 +13,14 @@
     // www/dist directly.
     "run_worker_first": ["/"],
   },
+  // Workers Logs: errors and requests for `/` (the only path the Worker runs
+  // on). The Free plan allows 200k events a day, kept for 3 days.
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+  },
+  // Readable stack traces in those logs.
+  "upload_source_maps": true,
   "workers_dev": true,
   // Each Preview (one per branch, from the Deploy workflow) gets a workers.dev URL.
   "preview_urls": true,
