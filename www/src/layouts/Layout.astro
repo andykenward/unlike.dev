@@ -2,7 +2,15 @@
 import "../styles/global.css";
 import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/righteous/400.css";
+import atkinsonLatin from "@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?url";
+import righteousLatin from "@fontsource/righteous/files/righteous-latin-400-normal.woff2?url";
 import { META_SITE_DESCRIPTION, META_SITE_TITLE } from "../config";
+
+// The fonts are only found once the CSS has loaded. Preloading the Latin
+// subsets (the page is English, so latin-ext is never fetched) starts them
+// alongside the CSS instead. These must be the same files the @font-face
+// rules use, or the browser downloads both.
+const FONTS = [atkinsonLatin, righteousLatin];
 
 interface Props {
   title?: string;
@@ -24,6 +32,15 @@ const IMAGE = new URL("/hotlink-ok/social.jpg", Astro.url);
       href="https://static.cloudflareinsights.com"
       crossorigin="anonymous"
     />
+    {FONTS.map((href) => (
+      <link
+        rel="preload"
+        href={href}
+        as="font"
+        type="font/woff2"
+        crossorigin="anonymous"
+      />
+    ))}
     <link rel="icon" href="/hotlink-ok/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/hotlink-ok/favicon.svg" />
     <link rel="mask-icon" href="/hotlink-ok/favicon.svg" color="#000000" />
