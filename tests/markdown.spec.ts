@@ -34,6 +34,19 @@ test("keeps serving HTML to browsers", async ({ request }) => {
   expect.soft(response.headers()["vary"]).toMatch(/\baccept\b/i);
 });
 
+test("links agents from the homepage to llms.txt and the Markdown", async ({
+  request,
+}) => {
+  const response = await request.get("/");
+
+  await expect(response).toBeOK();
+  const link = response.headers()["link"] ?? "";
+  expect.soft(link).toContain('</llms.txt>; rel="describedby"');
+  expect
+    .soft(link)
+    .toContain('</index.md>; rel="alternate"; type="text/markdown"');
+});
+
 test("points the Markdown file at the homepage as canonical", async ({
   request,
 }) => {
