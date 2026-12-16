@@ -120,6 +120,9 @@ test("caches hashed assets without the document headers", async ({
   expect
     .soft(headers["x-robots-tag"])
     .toMatch(/^(none|noindex)(, (none|noindex))*$/);
+  // Stops other sites embedding the logos and fonts. Nothing off-site links
+  // to /_astro/: og:image lives in /hotlink-ok/.
+  expect.soft(headers["cross-origin-resource-policy"]).toBe("same-origin");
   expect.soft(headers["content-security-policy"]).toBeUndefined();
   expect.soft(headers["permissions-policy"]).toBeUndefined();
 });
