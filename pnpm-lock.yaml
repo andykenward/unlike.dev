@@ -88,11 +88,11 @@ importers:
         specifier: 3.7.4
         version: 3.7.4
       '@fontsource/atkinson-hyperlegible':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource/righteous':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 5.3.1
+        version: 5.3.1
       '@tailwindcss/vite':
         specifier: 4.3.3
         version: 4.3.3(vite@8.3.7(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -721,11 +721,11 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource/atkinson-hyperlegible@5.3.0':
-    resolution: {integrity: sha512-Sp8Ve8+rQmENY2Lv02VH7sLpntzTTvnncnJMTbRE7DX6TLxGraN4ykZfzaUWIoCFmaomwkvNiqmlPkrKBuDoSA==}
+  '@fontsource/atkinson-hyperlegible@5.3.1':
+    resolution: {integrity: sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==}
 
-  '@fontsource/righteous@5.3.0':
-    resolution: {integrity: sha512-xr3w0E1jtc7xoXLfgJrcaKqWjvh5XiAAthVLrl9v9HKC7TfwMy3nARytetfi2GIgo51+aWsEJ51Uyd3XEXbj/A==}
+  '@fontsource/righteous@5.3.1':
+    resolution: {integrity: sha512-fVbPFYEW2YjmaV2x87wdT42JaC1247ok3FAEi6SiXpJJh32N5gAMIbLQp1ML5wk/4ocmMCychUr9Ht4bFTKSOA==}
 
   '@formatjs/ecma402-abstract@2.3.6':
     resolution: {integrity: sha512-HJnTFeRM2kVFVr5gr5kH1XP6K0JcJtE7Lzvtr3FS/so5f1kpsqqqxy5JF+FRaO6H2qmcMfAUIox7AJteieRtVw==}
@@ -4878,9 +4878,9 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource/atkinson-hyperlegible@5.3.0': {}
+  '@fontsource/atkinson-hyperlegible@5.3.1': {}
 
-  '@fontsource/righteous@5.3.0': {}
+  '@fontsource/righteous@5.3.1': {}
 
   '@formatjs/ecma402-abstract@2.3.6':
     dependencies:
