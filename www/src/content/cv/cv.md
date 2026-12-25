@@ -1,7 +1,11 @@
 ---
-title: Senior Frontend Engineer
-description: CV of Andy Kenward, a senior frontend engineer in London, England. TypeScript, React, Node.js and testing.
+title: Senior Software Engineer
+description: CV of Andy Kenward, a senior software engineer and web practice lead in London, England. TypeScript, React, Node.js and testing.
 ---
+
+## Summary
+
+Senior software engineer who has been building for the web for over a decade, now leading the web engineering practice at Starling Bank. Previously Principal Developer and Technical Director at Stink Studios, and a UX Engineer on Google Search. Focused on TypeScript at scale, testing that catches real regressions, code review and mentoring, AI-assisted engineering, and reproducible developer environments.
 
 ## Experience
 
@@ -11,10 +15,12 @@ description: CV of Andy Kenward, a senior frontend engineer in London, England. 
 _Oct 2023 - Present_<br>
 _London, United Kingdom - Hybrid_
 
-- Served as a Web Practice Lead for the browser-based bank application, focusing on code migration and quality assurance.
-- The transition from JavaScript to TypeScript significantly improved code maintainability.
-- Enhanced testing protocols and conducted rigorous code reviews to enforce best practices.
-- **Technology:** TypeScript, React, Redux, TanStack Query, Storybook, Vitest, Node.js, OpenAPI, AWS, AWS Lambda, Terraform.
+- Lead the web engineering practice for the browser-based banking app, setting technical direction and engineering standards across the team.
+- Drove the migration of the web codebase from JavaScript to TypeScript, making the app safer to change and easier for engineers to work in.
+- Strengthen automated testing with Vitest Browser Mode, Mock Service Worker and visual regression, to catch regressions before they reach customers.
+- Introduced Claude Code and GitHub Copilot into the team's workflow, and maintain the agent skills, rules and CI integration that encode our engineering standards.
+- Set code review standards and mentor engineers, building a shared definition of quality across the team.
+- **Technology:** TypeScript, React, Redux, TanStack Query, Storybook, Vitest, Mock Service Worker, Node.js, OpenAPI, AWS, AWS Lambda, Terraform, Claude Code, GitHub Copilot.
 
 ### Senior Frontend Engineer
 
@@ -26,14 +32,14 @@ _London, United Kingdom - Hybrid_
 - Integration of new features into existing codebases, optimising performance and user experience.
 - Led development efforts in various projects as a lead engineer, ensuring timely delivery and high-quality results with communication between stakeholders, managers, designers, UX, engineers and QA.
 - **Clients:** [Google](https://about.google/), [Stink Studios](https://www.stinkstudios.com/), [Phantom](https://phantom.land/), [Pave](https://www.pave.team/), [Dance.co](https://dance.co/), [Paco Rabanne](https://www.pacorabanne.com/).
-- **Technology:** HTML, JavaScript, Node.js, REST, TypeScript, Next.js, React Query, React, Reselect, Redux-Saga, Redux, Apollo, GraphQL CodeGen, GraphQL, Astro, SST, AWS, Cloudflare, GitHub, Google Cloud, Netlify, Vercel, CSS Modules, CSS, PostCSS, Sass, Styled Components, Tailwind CSS, Contentful, Lokalise, Chromatic, Cypress, Jest, Mock Service Worker, Playwright, Storybook, Vitest, ESLint, Git, GitHub Actions, NPM.
+- **Technology:** HTML, JavaScript, Node.js, REST, TypeScript, Next.js, TanStack Query, React, Reselect, Redux-Saga, Redux, Apollo, GraphQL CodeGen, GraphQL, Astro, SST, AWS, Cloudflare, GitHub, Google Cloud, Netlify, Vercel, CSS Modules, CSS, PostCSS, Sass, Styled Components, Tailwind CSS, Contentful, Lokalise, Chromatic, Cypress, Jest, Mock Service Worker, Playwright, Storybook, Vitest, ESLint, Git, GitHub Actions, NPM.
 - **Selected work:**
   - [Google Bug Hunters](https://bughunters.google.com/)
   - [Dance](https://dance.co/)
 
 ### UX Engineer
 
-[Google](https://about.google/) - Contract<br>
+[Google](https://about.google/) - Contract (via Adecco)<br>
 _Mar 2021 - Aug 2021_ • 6 mos<br>
 _London, United Kingdom - Remote_
 
@@ -82,11 +88,16 @@ _London, United Kingdom - On-site_
 _Apr 2014 - Oct 2014_ • 7 mos<br>
 _London, United Kingdom - On-site_
 
+- Helped build a responsive Google Maps quest website in Backbone.js, promoting Adidas during the 2014 World Cup.
+- Developed a CMS for the client to manage the site's daily quests.
+
 ### Senior Flash Developer
 
 [Feref](https://feref.com/) - Full-time<br>
 _May 2012 - Feb 2014_ • 1 yr 10 mos<br>
 _London, United Kingdom - On-site_
+
+- Developed Flash advertising and Facebook applications, including "Album of My Life" for Vodafone.
 
 ### Flash Developer
 
@@ -94,9 +105,21 @@ _London, United Kingdom - On-site_
 _Dec 2010 - May 2012_ • 1 yr 6 mos<br>
 _London, United Kingdom - On-site_
 
+- Developed Flash digital ads, including expandable, video, takeover and YouTube masthead formats.
+
 ## Open Source
 
-- [GitHub Action for Cloudflare Pages](https://github.com/marketplace/actions/github-action-for-cloudflare-pages)
+- [GitHub Action for Cloudflare Pages](https://github.com/marketplace/actions/github-action-for-cloudflare-pages): deploys to Cloudflare Pages and Workers.
+- [Dev Container Templates](https://github.com/andykenward/devcontainers-templates): reproducible developer environments.
+
+## Awards
+
+All for projects at Stink Studios.
+
+- **The Hidden Worlds of the National Parks (Google):** Webby Winner and People's Voice (Education), 2017; D&AD Wood Pencil (Digital Marketing, Website), 2017.
+- **Performing Arts (Google Cultural Institute):** Adobe Cutting Edge Award, 2016; FWA Site of the Day, 2016; Awwwards Site of the Day, 2016; FWA Mobile of the Day, 2015.
+- **Inside Abbey Road (Google):** Ciclope Grand Prix (Website Design), 2015; Adobe Cutting Edge Award, 2015; FWA Site of the Month and Site of the Day, 2015; Cannes Design Silver Lion (Digital: Website), 2015; Lovie Gold Winner (Best HTML5), 2015.
+- **i-D, 35th Anniversary:** FWA Mobile of the Day, 2015.
 
 ## Education
 

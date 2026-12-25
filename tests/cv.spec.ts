@@ -30,8 +30,10 @@ test("shows the contact links and sections", async ({ page }) => {
     main.getByRole("heading", { name: "Andy Kenward", level: 1 }),
   ).toBeVisible();
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+    "Summary",
     "Experience",
     "Open Source",
+    "Awards",
     "Education",
   ]);
   await expect(
