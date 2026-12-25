@@ -13,6 +13,7 @@ pnpm --filter www build   # astro check + astro build → www/dist, then prints 
 cd www && pnpm run dev    # HTTPS dev server on https://localhost:4321; detaches and exits 0, stop with `pnpm exec astro dev stop`
 pnpm run serve:worker     # Cloudflare Workers emulator (wrangler dev) for www/dist on :4321 (applies _headers); used by Playwright and Lighthouse
 pnpm run lint             # ESLint (whole repo, cached)
+pnpm run typecheck        # tsc on tests/, scripts/ and the root configs (www uses astro check)
 pnpm run prettier         # format everything
 pnpm test                 # runs www unit tests and builds www (pretest), serves it, runs Playwright
 pnpm --filter www test    # Node's built-in test runner on www/src/**/*.test.ts (no vitest)
@@ -68,7 +69,7 @@ The `commit-snapshots` job commits the new `tests/screenshots/*.png` to the bran
 ## Conventions
 
 - Conventional Commits: `feat:`, `fix:`, `chore(deps):`, `test:`, `ci:`.
-- [prek](https://prek.j178.dev) Git hooks are defined in `prek.toml`. Pre-commit: guards (no commits on `main`, merge markers, large files, private keys), svgo on staged SVGs, Prettier (sorts imports), ESLint, actionlint and zizmor (`.github/zizmor.yml`). Commit-msg: commitlint. Pre-push: `astro check`. If a hook rewrites a file the commit aborts, so re-stage and commit again.
+- [prek](https://prek.j178.dev) Git hooks are defined in `prek.toml`. Pre-commit: guards (no commits on `main`, merge markers, large files, private keys), svgo on staged SVGs, Prettier (sorts imports), ESLint, `tsc` on the root, actionlint and zizmor (`.github/zizmor.yml`). Commit-msg: commitlint. Pre-push: `astro check`. If a hook rewrites a file the commit aborts, so re-stage and commit again.
 - `prek` is a dev dependency (`@j178/prek`); `pnpm i` installs the Git shims via `prepare` (skipped on CI). Remote hooks are pinned to commit SHAs with a `# frozen: vX.Y.Z` comment (`prek auto-update --freeze`).
 - Dependencies (`pnpm-workspace.yaml`):
   - `minimumReleaseAge: 1440`, so packages published in the last 24h won't install. Only `esbuild` and `workerd` may run build scripts (`allowBuilds`, pnpm 11+).
@@ -76,7 +77,7 @@ The `commit-snapshots` job commits the new `tests/screenshots/*.png` to the bran
   - `overrides` pin patched transitive dependencies; keep them when regenerating the file or upgrading pnpm, and confirm with `pnpm audit` (clean as of Dec 2026). Two overrides cross a major version, both under `svgo`'s `css-select@6`: `css-what` 7→8 and `domutils` 3→4 (works because svgo passes `css-select` its own adapter; drop both when svgo moves to `css-select` 7). After changing either, run the svgo scripts.
 - TypeScript is held at 6.x (tried 7.0.2 in Oct 2026): `astro check` refuses TS 7 and `@typescript-eslint/parser` requires `<6.1.0`, so the build and lint both fail. Recheck [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940) and `@astrojs/check`'s peer range before bumping.
 - ESLint a11y rules (`astro/jsx-a11y/*`) need `eslint-plugin-jsx-a11y-x`, the ESLint 10-compatible fork of `eslint-plugin-jsx-a11y`. `eslint-plugin-astro` loads it implicitly, so it is never imported in `eslint.config.js`; don't remove it as unused.
-- `tests/**/*.spec.ts` are parsed with `@typescript-eslint/parser` (set in `eslint.config.js`), but there is no root `tsconfig.json` and nothing type-checks them on CI: type errors in specs only show in the editor. `playwright/no-skipped-test` allows conditional skips (`test.skip(condition, reason)`).
+- `tests/**/*.spec.ts` are parsed with `@typescript-eslint/parser` (set in `eslint.config.js`), and type-checked with `scripts/` and the root configs by the root `tsconfig.json` (`pnpm run typecheck`, a pre-commit hook that CI also runs). `www/` has its own config, checked by `astro check`. The root config sets `erasableSyntaxOnly`, because Node runs `scripts/*.ts` by stripping types. `lighthouserc.cjs` is left out: `verbatimModuleSyntax` rejects CommonJS. `playwright/no-skipped-test` allows conditional skips (`test.skip(condition, reason)`).
 - GitHub Actions are pinned to commit SHAs with a `#vX.Y.Z` comment; keep that format when bumping.
 - `.mcp.json` registers the `astro-docs` MCP server. Its only tool, `search_astro_docs`, returns ranked doc chunks with source URLs; use it for Astro API questions (collections, loaders, `astro:assets`, upgrade guides) instead of recalling from memory, and fetch the `source_url` when a chunk lacks context. It does not know the installed Astro version.
 

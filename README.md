@@ -31,6 +31,7 @@ Run from the repo root.
 | `pnpm --filter www build` | Type-check and build the site and CV PDF to `www/dist` |
 | `pnpm run serve:worker`   | Serve the built site like Cloudflare Workers does      |
 | `pnpm run lint`           | Lint with ESLint                                       |
+| `pnpm run typecheck`      | Type-check the tests, scripts and root configs         |
 | `pnpm run prettier`       | Format with Prettier                                   |
 | `pnpm test`               | Build, serve and run the Playwright tests              |
 | `pnpm run test:ui`        | Run the Playwright tests in UI mode                    |

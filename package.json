@@ -26,7 +26,8 @@
     "test": "playwright test",
     "test:site": "PLAYWRIGHT_TEST_BASE_URL='https://unlike.dev' pnpm exec playwright test",
     "test:ui": "pnpm run test --ui",
-    "test:ui:container": "xvfb-run pnpm run test:ui --ui-host=0.0.0.0 --ui-port=8080"
+    "test:ui:container": "xvfb-run pnpm run test:ui --ui-host=0.0.0.0 --ui-port=8080",
+    "typecheck": "tsc"
   },
   "dependencies": {
     "typescript": "6.0.3"
