@@ -25,12 +25,11 @@ _London, United Kingdom - Hybrid_
 - Developed robust and scalable frontend architecture meeting WCAG 2.1 compliance, for desktop & mobile.
 - Integration of new features into existing codebases, optimising performance and user experience.
 - Led development efforts in various projects as a lead engineer, ensuring timely delivery and high-quality results with communication between stakeholders, managers, designers, UX, engineers and QA.
-- **Clients:** [Google](https://about.google/), [Stink Studios](https://www.stinkstudios.com/), [Phantom](https://phantom.land/), [Pave](https://www.pave.team/), [Science.IO](https://www.science.io/), [Tari](https://www.tari.com/), [Dance.co](https://dance.co/), [Paco Rabanne](https://www.pacorabanne.com/).
+- **Clients:** [Google](https://about.google/), [Stink Studios](https://www.stinkstudios.com/), [Phantom](https://phantom.land/), [Pave](https://www.pave.team/), [Dance.co](https://dance.co/), [Paco Rabanne](https://www.pacorabanne.com/).
 - **Technology:** HTML, JavaScript, Node.js, REST, TypeScript, Next.js, React Query, React, Reselect, Redux-Saga, Redux, Apollo, GraphQL CodeGen, GraphQL, Astro, SST, AWS, Cloudflare, GitHub, Google Cloud, Netlify, Vercel, CSS Modules, CSS, PostCSS, Sass, Styled Components, Tailwind CSS, Contentful, Lokalise, Chromatic, Cypress, Jest, Mock Service Worker, Playwright, Storybook, Vitest, ESLint, Git, GitHub Actions, NPM.
 - **Selected work:**
   - [Google Bug Hunters](https://bughunters.google.com/)
   - [Dance](https://dance.co/)
-  - [ScienceIO](https://www.science.io/)
 
 ### UX Engineer
 
