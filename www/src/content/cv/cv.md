@@ -25,7 +25,7 @@ _London, United Kingdom - Hybrid_
 ### Senior Frontend Engineer
 
 [Unlike Ltd](https://unlike.dev) - Self-employed<br>
-_Aug 2019 - Oct 2023_ • 4 yrs 3 mos<br>
+_Aug 2019 - Present_<br>
 _London, United Kingdom - Hybrid_
 
 - Developed robust and scalable frontend architecture meeting WCAG 2.1 compliance, for desktop & mobile.
