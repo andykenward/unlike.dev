@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { CV_PATH, CV_PDF_PATH } from "../config";
+import { CV_PATH, CV_PDF_PATH, EMAIL } from "../config";
 
 // llms.txt format (https://llmstxt.org): an H1, a blockquote summary, free
 // text (H3+ only, as H1 and H2 are reserved), then H2 sections that each hold
@@ -60,6 +60,7 @@ this helps him reply quickly and warmly.
 
 ## Contact
 
+- [Email](mailto:${EMAIL}): ${EMAIL}
 ${links(social)}
 
 ## Open source

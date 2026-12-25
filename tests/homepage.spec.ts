@@ -91,14 +91,13 @@ test("serves llms.txt built from the content collections", async ({
   for (const link of [
     "- [CV](https://unlike.dev/cv/)",
     "- [CV as a PDF](https://unlike.dev/andy-kenward-cv.pdf)",
+    "- [Email](mailto:hi@unlike.dev): hi@unlike.dev",
     "- [LinkedIn](https://www.linkedin.com/in/andykenward/)",
     "- [GitHub](https://github.com/andykenward)",
     "- [GitHub Action Cloudflare Pages](https://github.com/andykenward/github-actions-cloudflare-pages)",
   ]) {
     expect.soft(text).toContain(link);
   }
-  // Cloudflare's email obfuscation only covers HTML, so plain text would expose it.
-  expect(text).not.toContain("hi@unlike.dev");
 });
 
 test("links to the contact email in the header and footer", async ({

@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import {
   CV_PATH,
   CV_PDF_PATH,
+  EMAIL,
   META_SITE_DESCRIPTION,
   META_SITE_TITLE,
   SITE_DESCRIPTION,
@@ -12,7 +13,7 @@ import { orderTags } from "../tags";
 
 // The homepage as Markdown, for agents that send `Accept: text/markdown`
 // (served at `/` by www/worker/index.ts). Sections and order match
-// index.astro. No email address: Cloudflare only obfuscates it in HTML.
+// index.astro.
 const link = ({ data }: { data: { title: string; href: string } }) =>
   `[${data.title}](${data.href})`;
 
@@ -39,6 +40,8 @@ description: ${JSON.stringify(META_SITE_DESCRIPTION)}
 ${SITE_DESCRIPTION}
 
 By [Andy Kenward](https://www.linkedin.com/in/andykenward/), London, England.
+
+[${EMAIL}](mailto:${EMAIL})
 
 [CV](${new URL(CV_PATH, site)}) ([PDF](${new URL(CV_PDF_PATH, site)}))
 
