@@ -7,6 +7,8 @@ export default defineConfig({
   site: "https://unlike.dev",
   integrations: [sitemap()],
   compressHTML: true,
+  // The CSP in public/_headers blocks inline <style> elements.
+  build: { inlineStylesheets: "never" },
 
   vite: {
     plugins: [tailwindcss()],

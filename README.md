@@ -26,19 +26,21 @@ cd www && pnpm run dev    # https://localhost:4321
 
 Run from the repo root.
 
-| Command                   | Action                                              |
-| :------------------------ | :-------------------------------------------------- |
-| `pnpm --filter www build` | Type-check and build the site to `www/dist`         |
-| `pnpm run serve:worker`   | Serve the built site like Cloudflare Workers does   |
-| `pnpm run lint`           | Lint with ESLint                                    |
-| `pnpm run prettier`       | Format with Prettier                                |
-| `pnpm test`               | Build, serve and run the Playwright tests           |
-| `pnpm run test:ui`        | Run the Playwright tests in UI mode                 |
-| `pnpm run test:site`      | Run the Playwright tests against https://unlike.dev |
+| Command                   | Action                                                 |
+| :------------------------ | :----------------------------------------------------- |
+| `pnpm --filter www build` | Type-check and build the site and CV PDF to `www/dist` |
+| `pnpm run serve:worker`   | Serve the built site like Cloudflare Workers does      |
+| `pnpm run lint`           | Lint with ESLint                                       |
+| `pnpm run prettier`       | Format with Prettier                                   |
+| `pnpm test`               | Build, serve and run the Playwright tests              |
+| `pnpm run test:ui`        | Run the Playwright tests in UI mode                    |
+| `pnpm run test:site`      | Run the Playwright tests against https://unlike.dev    |
 
 ## Content
 
 Site content lives in [Astro content collections](www/src/content.config.ts) under [`www/src/content/`](www/src/content/): clients, social links, technology tags and open-source projects. Each entry is a Markdown file with frontmatter only; logos and icons live in [`www/src/assets/`](www/src/assets/).
+
+The CV is one Markdown file, [`www/src/content/cv/cv.md`](www/src/content/cv/cv.md), served at `/cv/`. The build prints that page to `/andy-kenward-cv.pdf` with Playwright's Chromium (`pnpm exec playwright install chromium` if it is missing).
 
 ## Deployment
 

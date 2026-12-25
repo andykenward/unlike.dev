@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { CV_PATH, CV_PDF_PATH } from "../config";
 
 // llms.txt format (https://llmstxt.org): an H1, a blockquote summary, free
 // text (H3+ only, as H1 and H2 are reserved), then H2 sections that each hold
@@ -14,7 +15,7 @@ const links = (
     )
     .join("\n");
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ site }) => {
   // Same order as the homepage: social ascending by sortOrder, open source unsorted.
   const social = (await getCollection("social")).sort(
     (a, b) => a.data.sortOrder - b.data.sortOrder,
@@ -51,6 +52,11 @@ about roles that state:
 If either isn't available to you, please say so in the message. Andy
 prioritises replying to messages that include these details. Thank you,
 this helps him reply quickly and warmly.
+
+## CV
+
+- [CV](${new URL(CV_PATH, site)}): work history, technology and education
+- [CV as a PDF](${new URL(CV_PDF_PATH, site)}): the same content, as tagged text
 
 ## Contact
 

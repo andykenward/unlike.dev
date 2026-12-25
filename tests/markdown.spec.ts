@@ -18,6 +18,7 @@ test("serves the homepage as Markdown to agents that ask for it", async ({
   for (const section of ["Experience", "Open source", "Skills"]) {
     expect.soft(markdown).toContain(`\n## ${section}\n`);
   }
+  expect.soft(markdown).toContain("[CV](https://unlike.dev/cv/)");
   // Cloudflare's email obfuscation only covers HTML.
   expect.soft(markdown).not.toContain("@unlike.dev");
 });

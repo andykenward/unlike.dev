@@ -12,7 +12,7 @@ www/
     ├── components/    # One component per content collection
     ├── content/       # Markdown entries for each collection
     ├── layouts/
-    ├── pages/         # index, 404 and robots.txt
+    ├── pages/         # index, cv, 404, llms.txt and robots.txt
     ├── styles/        # global.css with Tailwind @theme tokens
     ├── config.ts      # Site title, description and email
     └── content.config.ts  # Collection schemas

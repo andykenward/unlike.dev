@@ -45,8 +45,18 @@ const openSource = defineCollection({
     }),
 });
 
+// A single entry: the body is the CV itself, rendered by pages/cv.astro.
+const cv = defineCollection({
+  loader: glob({ pattern: "cv.md", base: "./src/content/cv" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+  }),
+});
+
 export const collections = {
   clients,
+  cv,
   social,
   tags,
   "open-source": openSource,

@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { EMAIL, SITE_DESCRIPTION, SITE_TITLE } from "../config";
+import { CV_PATH, EMAIL, SITE_DESCRIPTION, SITE_TITLE } from "../config";
 
 const SOCIAL = await getCollection("social").then((data) =>
   data.sort((a, b) => a.data.sortOrder - b.data.sortOrder),
@@ -30,6 +30,12 @@ const SOCIAL = await getCollection("social").then((data) =>
     href=`mailto:${EMAIL}`
   >
     {EMAIL}
+  </a>
+  <a
+    class="text-xl underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] duration-150 ease-linear hover:decoration-current focus-visible:decoration-current"
+    href={CV_PATH}
+  >
+    CV
   </a>
   <div class="flex gap-2">
     {SOCIAL.map(({ data: { title, href, asset } }) => (

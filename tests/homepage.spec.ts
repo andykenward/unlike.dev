@@ -89,6 +89,8 @@ test("serves llms.txt built from the content collections", async ({
 
   const text = await response.text();
   for (const link of [
+    "- [CV](https://unlike.dev/cv/)",
+    "- [CV as a PDF](https://unlike.dev/andy-kenward-cv.pdf)",
     "- [LinkedIn](https://www.linkedin.com/in/andykenward/)",
     "- [GitHub](https://github.com/andykenward)",
     "- [GitHub Action Cloudflare Pages](https://github.com/andykenward/github-actions-cloudflare-pages)",
@@ -115,6 +117,18 @@ test("links to the contact email in the header and footer", async ({
 
   await expect(linkEmailFooter).not.toBeInViewport();
   await expect(linkEmailFooter).toHaveAttribute("href", "mailto:hi@unlike.dev");
+});
+
+test("links to the CV", async ({ page }) => {
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "CV", exact: true })
+    .click();
+
+  await expect(page).toHaveURL(/\/cv\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Andy Kenward", level: 1 }),
+  ).toBeVisible();
 });
 
 test("links to LinkedIn", async ({ page }) => {
