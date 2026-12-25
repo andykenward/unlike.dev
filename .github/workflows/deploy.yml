@@ -54,6 +54,8 @@ jobs:
       - run: pnpm exec prek run --all-files --show-diff-on-failure
         env:
           SKIP: no-commit-to-branch
+      # The build prints the CV page to a PDF.
+      - run: pnpm exec playwright install --only-shell chromium
       - run: pnpm run test && pnpm run build
         working-directory: ./www
       # Preview names allow only letters, digits and - _ / . + =, which some

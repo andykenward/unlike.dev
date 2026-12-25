@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import {
+  CV_PATH,
+  CV_PDF_PATH,
   META_SITE_DESCRIPTION,
   META_SITE_TITLE,
   SITE_DESCRIPTION,
@@ -17,7 +19,7 @@ const link = ({ data }: { data: { title: string; href: string } }) =>
 const list = (items: { data: { title: string; href: string } }[]) =>
   items.map((item) => `- ${link(item)}`).join("\n");
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ site }) => {
   const social = (await getCollection("social")).sort(
     (a, b) => a.data.sortOrder - b.data.sortOrder,
   );
@@ -37,6 +39,8 @@ description: ${JSON.stringify(META_SITE_DESCRIPTION)}
 ${SITE_DESCRIPTION}
 
 By [Andy Kenward](https://www.linkedin.com/in/andykenward/), London, England.
+
+[CV](${new URL(CV_PATH, site)}) ([PDF](${new URL(CV_PDF_PATH, site)}))
 
 ${social.map(link).join(" · ")}
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // The root's TypeScript: Playwright specs and scripts. www/ has its own config.
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "preserve",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    // Node runs scripts/*.ts directly and only strips types.
+    "erasableSyntaxOnly": true,
+    // Checks the config files that opt in with @ts-check.
+    "allowJs": true
+  },
+  "include": ["scripts", "tests", "*.ts", "*.js"]
+}

@@ -40,6 +40,16 @@ language = "system"
 entry = "pnpm exec eslint --cache --cache-location .cache/eslint/ --no-warn-ignored"
 files = "\\.([cm]?[jt]s|astro)$"
 
+# The root's TypeScript (tests/, scripts/, configs). Runs on CI with the other
+# pre-commit hooks; www/ is covered by astro check.
+[[repos.hooks]]
+id = "typecheck"
+name = "tsc (root)"
+language = "system"
+entry = "pnpm run typecheck"
+files = "^((scripts|tests)/.*\\.ts|[^/]+\\.[jt]s|tsconfig\\.json|package\\.json|pnpm-lock\\.yaml)$"
+pass_filenames = false
+
 [[repos.hooks]]
 id = "astro-check"
 name = "astro check"

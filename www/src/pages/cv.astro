@@ -1,0 +1,146 @@
+---
+import "@fontsource/atkinson-hyperlegible/400-italic.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
+import { getCollection, getEntry, render } from "astro:content";
+import Footer from "../components/Footer.astro";
+import { CV_PDF_PATH, EMAIL } from "../config";
+import Layout from "../layouts/Layout.astro";
+
+const cv = await getEntry("cv", "cv");
+if (!cv) throw new Error("Missing src/content/cv/cv.md");
+const { Content } = await render(cv);
+
+const social = (await getCollection("social")).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder,
+);
+
+// Text rather than icons, so they survive printing and text extraction.
+const LINKS = [
+  { title: EMAIL, href: `mailto:${EMAIL}` },
+  { title: "unlike.dev", href: "https://unlike.dev/" },
+  ...social.map(({ data: { title, href } }) => ({ title, href })),
+];
+---
+
+<Layout title="Andy Kenward - CV" description={cv.data.description}>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/pdf"
+    href={CV_PDF_PATH}
+    title="Andy Kenward - CV (PDF)"
+  />
+  <main class="cv mx-auto w-full max-w-3xl pt-12 print:max-w-none print:pt-0">
+    <header>
+      <h1 class="text-4xl leading-tight font-bold sm:text-5xl print:text-3xl">
+        Andy Kenward
+      </h1>
+      <p class="text-lg sm:text-2xl print:text-lg">{cv.data.title}</p>
+      <p class="text-lg sm:text-2xl print:text-base">London, England</p>
+      <ul class="mt-2 flex flex-wrap gap-x-4">
+        {LINKS.map(({ title, href }) => (
+          <li>
+            <a href={href}>{title}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 print:hidden">
+        <a href={CV_PDF_PATH}>Download PDF</a>
+      </p>
+    </header>
+    <div class="cv-body">
+      <Content />
+    </div>
+  </main>
+  <div class="print:hidden">
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .cv {
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  .cv :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .cv :global(a:is(:hover, :focus-visible)) {
+    text-decoration-thickness: 2px;
+  }
+
+  .cv-body :global(h2) {
+    margin-top: 2.5rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+
+  .cv-body :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .cv-body :global(ul) {
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .cv-body :global(li ul) {
+    margin-top: 0;
+    list-style: circle;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm 16mm;
+  }
+
+  @media print {
+    :global(body) {
+      display: block;
+      min-height: 0;
+      margin: 0;
+      color: #000;
+      background: #fff;
+    }
+
+    .cv {
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+
+    .cv-body :global(h2) {
+      margin-top: 1.25rem;
+      font-size: 15pt;
+    }
+
+    .cv-body :global(h3) {
+      margin-top: 0.9rem;
+      font-size: 11.5pt;
+    }
+
+    .cv-body :global(ul) {
+      margin-top: 0.3rem;
+    }
+
+    .cv-body :global(li ul) {
+      margin-top: 0;
+    }
+
+    /* Keep each heading with the company and dates below it, and those with
+     * the first bullet. */
+    .cv-body :global(:is(h2, h3, h3 + p)) {
+      break-inside: avoid;
+      break-after: avoid;
+    }
+
+    .cv-body :global(li) {
+      break-inside: avoid;
+    }
+  }
+</style>

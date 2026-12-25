@@ -29,6 +29,9 @@
 /*.svg
     ! Content-Security-Policy
 
+/*.pdf
+    ! Content-Security-Policy
+
 https://:name.:subdomain.workers.dev/*
     X-Robots-Tag: none
 
