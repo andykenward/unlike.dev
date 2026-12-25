@@ -23,7 +23,7 @@ jobs:
         with:
           # No checkout: the live pages are the input. 403/429/999 are bot blocks
           # (npmjs, Contentful, LinkedIn), not dead links. /cdn-cgi/ is
-          # Cloudflare's rewritten mailto links.
+          # Cloudflare's own paths.
           args: >-
             --no-progress
             --accept 200,403,429,999
