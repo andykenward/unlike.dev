@@ -17,15 +17,19 @@ permissions: {}
 jobs:
   links:
     runs-on: ubuntu-slim
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 #v2.9.0
         with:
           # No checkout: the live pages are the input. 403/429/999 are bot blocks
           # (npmjs, Contentful, LinkedIn), not dead links. /cdn-cgi/ is
-          # Cloudflare's own paths.
+          # Cloudflare's own paths. The timeout and retries are above lychee's
+          # defaults (20s, 3 retries, 1s wait): slow sites failed the check.
           args: >-
             --no-progress
+            --timeout 30
+            --max-retries 4
+            --retry-wait-time 5
             --accept 200,403,429,999
             --exclude /cdn-cgi/
             https://unlike.dev/

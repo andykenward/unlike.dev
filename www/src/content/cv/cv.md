@@ -49,7 +49,7 @@ _London, United Kingdom - Remote_
 
 ### Principal Developer
 
-[Stink Studios](https://stinkstudios.com/) - Full-time<br>
+[Stink Studios](https://www.stinkstudios.com/) - Full-time<br>
 _Jun 2018 - Mar 2019_ • 10 mos<br>
 _London, United Kingdom - On-site_
 
@@ -63,7 +63,7 @@ _London, United Kingdom - On-site_
 
 ### Technical Director
 
-[Stink Studios](https://stinkstudios.com/) - Full-time<br>
+[Stink Studios](https://www.stinkstudios.com/) - Full-time<br>
 _Jan 2017 - Jun 2018_ • 1 yr 6 mos<br>
 _London, United Kingdom - On-site_
 
@@ -72,7 +72,7 @@ _London, United Kingdom - On-site_
 
 ### Senior Frontend Developer
 
-[Stink Studios](https://stinkstudios.com/) - Full-time<br>
+[Stink Studios](https://www.stinkstudios.com/) - Full-time<br>
 _Oct 2014 - Aug 2016_ • 1 yr 11 mos<br>
 _London, United Kingdom - On-site_
 
