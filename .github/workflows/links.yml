@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 #v2.9.0
         with:
-          # No checkout: the live page is the input. 403/429/999 are bot blocks
+          # No checkout: the live pages are the input. 403/429/999 are bot blocks
           # (npmjs, Contentful, LinkedIn), not dead links. /cdn-cgi/ is
           # Cloudflare's rewritten mailto links.
           args: >-
@@ -29,4 +29,5 @@ jobs:
             --accept 200,403,429,999
             --exclude /cdn-cgi/
             https://unlike.dev/
+            https://unlike.dev/cv/
           fail: true
